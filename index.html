@@ -1,0 +1,117 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7f8">
+  <title>Instagram iframe Test</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      background: #f7f7f8;
+      color: #202124;
+      font-family: Arial, sans-serif;
+    }
+    header {
+      height: 60px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 20px;
+      background: #fff;
+      border-bottom: 1px solid #e7e7e9;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; }
+    .brand-mark {
+      width: 30px; height: 30px; border-radius: 9px;
+      display: grid; place-items: center;
+      color: white; font-weight: 700;
+      background: linear-gradient(135deg,#833ab4,#fd1d1d,#fcb045);
+    }
+    .tag { color: #6b7280; font-size: 12px; }
+    main { max-width: 1100px; margin: 24px auto; padding: 0 16px; }
+    .intro { margin-bottom: 16px; }
+    h1 { margin: 0 0 7px; font-size: 22px; }
+    p { margin: 0; color: #626873; line-height: 1.5; font-size: 14px; }
+    .panel {
+      background: white; border: 1px solid #e5e7eb;
+      border-radius: 14px; overflow: hidden;
+    }
+    .panel-top {
+      min-height: 48px; display: flex; align-items: center;
+      justify-content: space-between; gap: 12px;
+      padding: 10px 14px; border-bottom: 1px solid #eceef1;
+    }
+    .status { font-size: 12px; color: #6b7280; }
+    .frame-wrap { height: min(72vh, 760px); min-height: 480px; background: #fff; }
+    iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .fallback {
+      padding: 18px; border-top: 1px solid #eceef1;
+      display: flex; flex-wrap: wrap; align-items: center;
+      justify-content: space-between; gap: 12px;
+    }
+    .fallback strong { display: block; margin-bottom: 4px; font-size: 14px; }
+    .fallback p { font-size: 12px; }
+    a {
+      display: inline-block; padding: 10px 14px; border-radius: 9px;
+      background: #222; color: white; text-decoration: none;
+      font-size: 13px; white-space: nowrap;
+    }
+    .note {
+      margin-top: 14px; padding: 13px 15px;
+      background: #fff8e8; border: 1px solid #f2dfb5;
+      border-radius: 11px; color: #75551b; font-size: 12px; line-height: 1.6;
+    }
+    @media (max-width: 600px) {
+      header { padding: 0 14px; }
+      main { margin: 18px auto; padding: 0 10px; }
+      h1 { font-size: 19px; }
+      .frame-wrap { height: 70vh; min-height: 420px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="brand-mark">◎</span><span>Instagram Test</span></div>
+    <span class="tag">Standalone test v1.0</span>
+  </header>
+
+  <main>
+    <section class="intro">
+      <h1>Instagram iframe 테스트</h1>
+      <p>Instagram 웹사이트가 이 페이지 내부에 표시되는지 확인합니다.</p>
+    </section>
+
+    <section class="panel">
+      <div class="panel-top">
+        <strong>Instagram Web</strong>
+        <span class="status">iframe 방식</span>
+      </div>
+      <div class="frame-wrap">
+        <iframe
+          src="https://www.instagram.com/"
+          title="Instagram website"
+          loading="eager"
+          referrerpolicy="strict-origin-when-cross-origin"
+          allow="clipboard-read; clipboard-write"
+        ></iframe>
+      </div>
+      <div class="fallback">
+        <div>
+          <strong>화면이 표시되지 않나요?</strong>
+          <p>Instagram이 외부 페이지 삽입을 차단했을 수 있습니다.</p>
+        </div>
+        <a href="https://www.instagram.com/" target="_blank" rel="noopener noreferrer">Instagram 공식 사이트 열기</a>
+      </div>
+    </section>
+
+    <div class="note">
+      참고: 이 테스트는 Instagram의 공식 웹사이트를 iframe으로 불러옵니다.
+      사이트의 iframe 차단 정책, 로그인 쿠키 설정, 브라우저 호환성 및 네트워크 정책에 따라
+      화면이 표시되지 않거나 일부 기능이 작동하지 않을 수 있습니다.
+    </div>
+  </main>
+</body>
+</html>
